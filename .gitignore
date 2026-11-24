@@ -1,0 +1,35 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Node.js
+node_modules/
+dist/
+
+# Dataset files (avoid uploading large datasets)
+dataset/*.csv
+
+# Anaconda project configuration
+anaconda_projects/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+
+dataset/.ipynb_checkpoints/
