@@ -21,7 +21,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://fraudshield-ai-frontend-65r8.onrender.com"
     ],
     allow_credentials=True,
     allow_methods=["*"],
