@@ -1,6 +1,8 @@
-
 import { useEffect, useState } from "react";
 import "./App.css";
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function App() {
   const [activePage, setActivePage] = useState("Overview");
@@ -19,7 +21,7 @@ const [analyticsLoading, setAnalyticsLoading] = useState(false);
 const [analyticsError, setAnalyticsError] = useState("");
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/stats")
+    fetch(`${API_BASE_URL}/stats`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch statistics");
@@ -40,7 +42,7 @@ const [analyticsError, setAnalyticsError] = useState("");
   setHistoryLoading(true);
   setHistoryError("");
 
-  fetch("http://127.0.0.1:8000/history")
+  fetch(`${API_BASE_URL}/history`)
     .then((response) => {
       if (!response.ok) {
         throw new Error("Failed to fetch transactions");
@@ -109,7 +111,7 @@ const handlePrediction = async () => {
   try {
     const parsedData = JSON.parse(transactionJson);
 
-    const response = await fetch("http://127.0.0.1:8000/predict", {
+    const response = await fetch(`${API_BASE_URL}/predict`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
